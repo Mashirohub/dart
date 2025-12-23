@@ -1,0 +1,130 @@
+import 'package:flutter/material.dart';
+
+class ex2 extends StatefulWidget {
+  const ex2({super.key});
+
+  @override
+  State<ex2> createState() => _ex1State();
+}
+
+class _ex1State extends State<ex2> {
+
+  final TextEditingController _nameController = TextEditingController();
+  final TextEditingController _ageController = TextEditingController();
+  final TextEditingController _weightController = TextEditingController();
+  final TextEditingController _heightController = TextEditingController();
+
+  String _resultText = "";
+
+
+  void _calculateBMI() {
+    setState(() {
+
+      double? weight = double.tryParse(_weightController.text);
+      double? heightCm = double.tryParse(_heightController.text);
+      String name = _nameController.text;
+
+      if (weight != null && heightCm != null && heightCm > 0) {
+
+        double heightM = heightCm / 100;
+
+        double bmi = weight / (heightM * heightM);
+
+        _resultText = "คุณ $name\nBMI ของคุณคือ: ${bmi.toStringAsFixed(2)}";
+      } else {
+        _resultText = "กรุณากรอกข้อมูลตัวเลขให้ครบถ้วน";
+      }
+    });
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    return Scaffold(
+      appBar: AppBar(
+        title: const Text('BMI Calculator'),
+        backgroundColor: Colors.blueAccent,
+        foregroundColor: Colors.white,
+      ),
+
+      body: ListView(
+        padding: const EdgeInsets.all(20.0),
+        children: [
+          const Text("โปรดกรอกข้อมูล", style: TextStyle(fontSize: 20, fontWeight: FontWeight.bold)),
+          const SizedBox(height: 15),
+
+          TextField(
+            controller: _nameController,
+            decoration: const InputDecoration(
+              labelText: 'ชื่อ - นามสกุล',
+              border: OutlineInputBorder(),
+              prefixIcon: Icon(Icons.person),
+            ),
+          ),
+          const SizedBox(height: 15),
+
+          TextField(
+            controller: _ageController,
+            keyboardType: TextInputType.number, // ให้คีย์บอร์ดเป็นตัวเลข
+            decoration: const InputDecoration(
+              labelText: 'อายุ (ปี)',
+              border: OutlineInputBorder(),
+              prefixIcon: Icon(Icons.calendar_today),
+            ),
+          ),
+          const SizedBox(height: 15),
+
+          TextField(
+            controller: _weightController,
+            keyboardType: TextInputType.number,
+            decoration: const InputDecoration(
+              labelText: 'น้ำหนัก (kg)',
+              border: OutlineInputBorder(),
+              prefixIcon: Icon(Icons.monitor_weight),
+            ),
+          ),
+          const SizedBox(height: 15),
+
+          TextField(
+            controller: _heightController,
+            keyboardType: TextInputType.number,
+            decoration: const InputDecoration(
+              labelText: 'ส่วนสูง (cm)',
+              border: OutlineInputBorder(),
+              prefixIcon: Icon(Icons.height),
+            ),
+          ),
+          const SizedBox(height: 25),
+
+          ElevatedButton(
+            onPressed: _calculateBMI,
+            style: ElevatedButton.styleFrom(
+              backgroundColor: Colors.blue,
+              foregroundColor: Colors.white,
+              padding: const EdgeInsets.symmetric(vertical: 15),
+            ),
+            child: const Text('ยืนยัน / คำนวณ', style: TextStyle(fontSize: 18)),
+          ),
+          const SizedBox(height: 30),
+
+          Container(
+            padding: const EdgeInsets.all(20),
+            decoration: BoxDecoration(
+                color: Colors.blue.shade50,
+                borderRadius: BorderRadius.circular(10),
+                border: Border.all(color: Colors.blue.shade200)
+            ),
+            child: Text(
+              _resultText.isEmpty ? "ผลลัพธ์จะแสดงที่นี่" : _resultText,
+              textAlign: TextAlign.center,
+              style: const TextStyle(
+                  fontSize: 22,
+                  fontWeight: FontWeight.bold,
+                  color: Colors.black87
+              ),
+            ),
+          ),
+        ],
+      ),
+    );
+  }
+}
